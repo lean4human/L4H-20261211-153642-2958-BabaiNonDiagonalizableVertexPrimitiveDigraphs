@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-153642-2958-BabaiNonDiagonalizableVertexPrimitiveDigraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite loopless digraph whose full automorphism group acts primitively on the vertices and whose adjacency matrix is not diagonalizable over $\\mathbb{C}$? Li, Xia, Zhou, and Zhu answered this question affirmatively using a Cayley digraph.",
+          "title": "Babai’s question on non-diagonalizable vertex-primitive digraphs",
+          "value": "The existence result shows that the full automorphism group can act primitively on the vertices of a digraph with a non-diagonalizable adjacency matrix."
+        },
+        "zh": {
+          "statement": "是否存在有限无自环有向图，使得其全自同构群在顶点集上的作用是本原的，且其邻接矩阵在 $\\mathbb{C}$ 上不可对角化？Li、Xia、Zhou 和 Zhu 通过构造凯莱有向图给出了肯定答案。",
+          "title": "Babai 关于不可对角化的顶点本原有向图的存在性问题",
+          "value": "该存在性结果表明，邻接矩阵不可对角化的有向图，其全自同构群仍可在顶点集上本原作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "László Babai"
+        ],
+        "locator": "Problem One point Four, vertex-primitive part, as quoted by Li and colleagues on journal page one hundred eighty-one.",
+        "path": "README.md",
+        "prior_credit": "Babai posed the existence question in his paper on arc transitive covering digraphs. Razafimahatratra attributes it to Babai and reports the affirmative answer by Li, Xia, Zhou, and Zhu. Razafimahatratra also proves existence in the smaller class of vertex-primitive arc-transitive digraphs.",
+        "revision": "a291ff5526af9d583b683a0598f4ab1e1723df52",
+        "sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850"
+      },
+      "state": "preparing",
+      "target_digest": "ca5e1f875ce660f73533e39822187c3d6c9b010ae05ffee6e575af6f5d2a469d"
+    }
+  }
 }
