@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite loopless digraph whose full automorphism group acts primitively on the vertices and whose adjacency matrix is not diagonalizable over $\\mathbb{C}$?",
+      "id": "finite-loopless-digraph",
+      "lean_fragment": "  ∃ n : ℕ, 0 < n ∧\n    ∃ arc : Fin n → Fin n → Prop,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph has a nonempty finite vertex set $V$ and an irreflexive arc relation.",
+      "id": "irreflexive-arcs",
+      "lean_fragment": "(∀ u, ¬ arc u u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its automorphisms are the permutations of $V$ that preserve this relation in both directions. The action is primitive if it is transitive",
+      "id": "full-group-transitivity",
+      "lean_fragment": "      let preservesArcs : Equiv.Perm (Fin n) → Prop :=\n        fun perm => ∀ u v, arc (perm u) (perm v) ↔ arc u v\n      let adjacency : Matrix (Fin n) (Fin n) ℂ :=\n        open Classical in fun u v => if arc u v then 1 else 0\n      (∀ u, ¬ arc u u) ∧\n      (∀ u v, ∃ perm : Equiv.Perm (Fin n), preservesArcs perm ∧ perm u = v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the only partitions of $V$ invariant under all automorphisms are the singleton partition and the one-part partition.",
+      "id": "invariant-partitions",
+      "lean_fragment": "      (∀ related : Fin n → Fin n → Prop,\n        Equivalence related →\n        (∀ perm : Equiv.Perm (Fin n), preservesArcs perm →\n          ∀ u v, related (perm u) (perm v) ↔ related u v) →\n        (∀ u v, related u v ↔ u = v) ∨ (∀ u v, related u v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The adjacency matrix $A$ has entry $A_{uv}=1$ when $u\\to v$ is an arc, and $A_{uv}=0$ otherwise.",
+      "id": "complex-adjacency-matrix",
+      "lean_fragment": "      let adjacency : Matrix (Fin n) (Fin n) ℂ :=\n        open Classical in fun u v => if arc u v then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is diagonalizable over $\\mathbb{C}$ if there exist an invertible complex matrix $P$ and a complex diagonal matrix $D$ with $AP=PD$.",
+      "id": "non-diagonalizable-over-complex",
+      "lean_fragment": "      (¬ ∃ (P : Matrix (Fin n) (Fin n) ℂ) (diagonal : Fin n → ℂ),\n        IsUnit P ∧ adjacency * P = P * Matrix.diagonal diagonal)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a291ff5526af9d583b683a0598f4ab1e1723df52",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the existence of a nonempty finite loopless digraph with primitive vertex action and a complex adjacency matrix that cannot be diagonalized.",
+      "credit": "László Babai posed the existence question in his 1985 article on arc transitive covering digraphs. Y. Li, B. Xia, S. Zhou, and W. Zhu answered it affirmatively by constructing a Cayley digraph. Andriaherimanana Sarobidy Razafimahatratra reports the attribution and gives examples that are also arc transitive.",
+      "motivation": "The question asks whether primitive action of the full automorphism group on the vertices can coexist with an adjacency matrix that cannot be diagonalized over the complex numbers.",
+      "statement": "Does there exist a finite loopless digraph whose full automorphism group acts primitively on the vertices and whose adjacency matrix is not diagonalizable over $\\mathbb{C}$? Li, Xia, Zhou, and Zhu answered this question affirmatively using a Cayley digraph.",
+      "title": "Babai’s question on non-diagonalizable vertex-primitive digraphs"
+    },
+    "zh": {
+      "contribution": "冻结目标表达一个存在性命题，要求见证是非空有限无自环有向图，其全自同构群在顶点集上作用本原，并且其邻接矩阵在复数域上不可对角化。",
+      "credit": "László Babai 于一九八五年在关于弧传递覆盖有向图的论文中提出这项存在性问题。Li、Xia、Zhou 和 Zhu 构造了给出肯定答案的凯莱有向图。Andriaherimanana Sarobidy Razafimahatratra 转述了这项提问和解答，并给出同时满足弧传递性的例子。",
+      "motivation": "这道题考察有向图全自同构群的顶点本原作用能否与邻接矩阵在复数域上不可对角化同时出现。",
+      "statement": "是否存在有限无自环有向图，使得其全自同构群在顶点集上的作用是本原的，且其邻接矩阵在 $\\mathbb{C}$ 上不可对角化？Li、Xia、Zhou 和 Zhu 通过构造凯莱有向图给出了肯定答案。",
+      "title": "Babai 关于不可对角化的顶点本原有向图的存在性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-153642-2958-BabaiNonDiagonalizableVertexPrimitiveDigraphs",
+  "review_scope": {
+    "boundary_cases": "空图由正阶约束排除。单顶点时二种平凡划分重合，唯一无自环图的邻接矩阵为零且可对角化。相反方向的两条弧可以同时存在。",
+    "correspondence": {
+      "conclusion": "存在一个同时满足图论条件与复邻接矩阵不可对角化的见证。书面解答的方向是证明这项存在性。",
+      "correspondence": "在任意顶点编号下，论文的首尾顶点方向、全自同构群、平凡划分和复相似对角化分别对应冻结目标中的相关定义。",
+      "definitions": "论文第一节前两段给出有限有向图、复邻接矩阵、对角化和顶点本原性。Lean 用反自反弧关系、全体保弧置换和不变等价关系编码。",
+      "hypotheses": "正阶、有限、无自环及顶点本原都是同一个存在性见证必须满足的条件。顶点本原包含传递性及全自同构群的不变划分限制。",
+      "reviewer": "site-review-VUHXBpIUOT9ogwKcsoKLdM69po6o_4J3_HwKAlcMRzc",
+      "scope": "本题只要求一个有向图见证。Babai 并列提出的高阶弧传递问题、Li 等人的弧传递猜想及论文第四节指定凯莱图族的问题各有独立条件。",
+      "source_statement": "Razafimahatratra 第一节第三段将有限有向图的顶点本原存在性提问归于 Babai。管理引文定位为 Babai 问题一点四的顶点本原部分。"
+    },
+    "dependencies": "目标只导入 Mathlib，并在命题内定义弧自同构和邻接矩阵。论文与解答引文用于核对语义和归属，目标本身没有引用解答声明。",
+    "domains": "顶点以正整数阶的有限指标类型表示，弧是有序顶点对上的命题，邻接矩阵及候选对角矩阵均以复数为条目。",
+    "nonvacuity": "目标需要一个实际有向图及其各项性质。Razafimahatratra 定理一点二的有限凯莱有向图在适用参数七时具备比本题所需更多的性质。",
+    "preparer": "site-publication-a291ff5526af9d583b683a0598f4ab1e1723df52",
+    "reviewer": "site-review-VUHXBpIUOT9ogwKcsoKLdM69po6o_4J3_HwKAlcMRzc",
+    "source_sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850",
+    "target_digest": "ca5e1f875ce660f73533e39822187c3d6c9b010ae05ffee6e575af6f5d2a469d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "László Babai"
+    ],
+    "locator": "Problem One point Four, vertex-primitive part, as quoted by Li and colleagues on journal page one hundred eighty-one.",
+    "path": "README.md",
+    "prior_credit": "Babai posed the existence question in his paper on arc transitive covering digraphs. Razafimahatratra attributes it to Babai and reports the affirmative answer by Li, Xia, Zhou, and Zhu. Razafimahatratra also proves existence in the smaller class of vertex-primitive arc-transitive digraphs.",
+    "revision": "a291ff5526af9d583b683a0598f4ab1e1723df52",
+    "sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850"
+  },
+  "source_digest": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850",
+  "sources": {
+    "README.md": {
+      "sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 0 < n ∧\n    ∃ arc : Fin n → Fin n → Prop,\n      let preservesArcs : Equiv.Perm (Fin n) → Prop :=\n        fun perm => ∀ u v, arc (perm u) (perm v) ↔ arc u v\n      let adjacency : Matrix (Fin n) (Fin n) ℂ :=\n        open Classical in fun u v => if arc u v then 1 else 0\n      (∀ u, ¬ arc u u) ∧\n      (∀ u v, ∃ perm : Equiv.Perm (Fin n), preservesArcs perm ∧ perm u = v) ∧\n      (∀ related : Fin n → Fin n → Prop,\n        Equivalence related →\n        (∀ perm : Equiv.Perm (Fin n), preservesArcs perm →\n          ∀ u v, related (perm u) (perm v) ↔ related u v) →\n        (∀ u v, related u v ↔ u = v) ∨ (∀ u v, related u v)) ∧\n      (¬ ∃ (P : Matrix (Fin n) (Fin n) ℂ) (diagonal : Fin n → ℂ),\n        IsUnit P ∧ adjacency * P = P * Matrix.diagonal diagonal)\n",
+    "state": "preparing",
+    "target_digest": "ca5e1f875ce660f73533e39822187c3d6c9b010ae05ffee6e575af6f5d2a469d"
+  },
+  "target_id": "proposition"
+}

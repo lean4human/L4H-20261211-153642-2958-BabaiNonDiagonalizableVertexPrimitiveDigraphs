@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单个顶点仍处于量词范围内，空顶点集和它的空矩阵被排除。",
+      "clause": "finite-loopless-digraph",
+      "conclusion": "外层存在量词要求一个同时满足本原与矩阵条件的有限图见证。",
+      "definitions": "论文的有限顶点集可以重新编号成相同基数的有限指标类型。",
+      "dependencies": "顶点编号仅涉及有限集的表示，换编号同时重标记弧与矩阵。",
+      "hypotheses": "非空性取自冻结假设并由正阶表达，弧关系另受同一目标中的反自反性约束。",
+      "nonvacuity": "正阶约束排除了空见证，论文定理一点二给出实际有限见证。",
+      "quantifiers": "先存在一个正自然数顶点阶，再存在一个共享该顶点域的弧关系。",
+      "scope_and_credit": "存在性措辞对应 Babai 顶点本原问题，肯定方向由 Li 等人给出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不同顶点之间的两条反向弧均可存在，弧的方向仍由有序对确定。",
+      "clause": "irreflexive-arcs",
+      "conclusion": "弧关系的全部对角位置均为空，因此邻接矩阵主对角线全零。",
+      "definitions": "弧是有序顶点对上的命题，反自反性对应无自环有向图。",
+      "dependencies": "本条只使用冻结目标中的顶点类型和弧关系，无额外图类公理。",
+      "hypotheses": "反自反性在全顶点域上成立，并作为同一个图见证的合取条件。",
+      "nonvacuity": "无自环本身允许许多图，见证还须满足本原性与不可对角化。",
+      "quantifiers": "对图见证中的每一个顶点，都禁止从该顶点到自身的弧。",
+      "scope_and_credit": "无自环的定义得到 Razafimahatratra 第一节首段及冻结假设支持。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点的恒等置换给出该条款见证，整体目标仍须满足矩阵限制。",
+      "clause": "full-group-transitivity",
+      "conclusion": "传递性条款保证每个顶点的全自同构群轨道是整个顶点集。",
+      "definitions": "所有在置换前后保持每个有序顶点对弧关系的双射构成全自同构群。",
+      "dependencies": "全体保弧置换由弧关系定义，Lean 直接使用有限指标类型上的置换。",
+      "hypotheses": "双向等价保留弧和非弧，传递性以全部保弧置换为搜索范围。",
+      "nonvacuity": "顶点域非空，因此传递性确实约束点的轨道，不能借空域成立。",
+      "quantifiers": "对任意一对顶点，允许依这对顶点选择一个保弧置换把前者送到后者。",
+      "scope_and_credit": "全自同构群在顶点上的传递性对应论文第一节第二段的本原性前提。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正阶一时两种平凡划分恰好重合，析取式准确允许这一情形。",
+      "clause": "invariant-partitions",
+      "conclusion": "全体不变划分均为两种平凡划分之一，与顶点传递性合起来表达本原性。",
+      "definitions": "同块关系和划分一一对应。等号关系对应单点划分，全关系对应单块划分。",
+      "dependencies": "本条复用同一弧关系和全体保弧置换，未选择特定群或凯莱表示。",
+      "hypotheses": "划分不变指置换保持同块关系，允许置换交换整块中的全部顶点。",
+      "nonvacuity": "等号关系和全关系都满足不变性前提，条款实际排除非平凡划分。",
+      "quantifiers": "对所有顶点二元关系量化。若关系是等价关系且对每个保弧置换不变，则分类其全部等价类。",
+      "scope_and_credit": "划分标准来自 Razafimahatratra 第一节第二段，表达 Babai 所问的顶点本原性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无自环条件使主对角线全零，两个相反方向的条目可以各自取值。",
+      "clause": "complex-adjacency-matrix",
+      "conclusion": "构造出的矩阵就是由图见证确定的邻接矩阵，供后续对角化判定使用。",
+      "definitions": "复方阵以同一个顶点集为行列指标，有弧位置为一，其余位置为零。",
+      "dependencies": "经典判定在局部给出弧命题的条件表达式，矩阵条目取复数零和一。",
+      "hypotheses": "条目的分支直接读取图见证的弧关系，正反两个方向分别判定。",
+      "nonvacuity": "固定弧关系后每一个矩阵位置都有值，冻结目标没有额外量化任意矩阵。",
+      "quantifiers": "对每个有序顶点对定义唯一条目，先给行顶点，再给列顶点。",
+      "scope_and_credit": "起点作行、终点作列的约定来自 Razafimahatratra 第一节首段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点无自环图的零矩阵已经是对角矩阵，不能用作整题的见证。",
+      "clause": "non-diagonalizable-over-complex",
+      "conclusion": "冻结题面要求不可对角化，因此存在见证的邻接矩阵必须使该对角化条件失败。",
+      "definitions": "方阵环中的单位正是可逆方阵，给定每个对角元可构造任意复对角方阵。",
+      "dependencies": "本条使用由弧关系生成的复邻接矩阵及 Mathlib 的矩阵单位和对角矩阵。",
+      "hypotheses": "可逆性与矩阵乘积等式共同位于同一个存在式内，再由外层否定约束。",
+      "nonvacuity": "条件衡量复矩阵有无完整特征基。零特征值或奇异性自身均不能保证该条件。",
+      "quantifiers": "在一个固定图见证内部，否定同时存在可逆复方阵和一族复对角元。",
+      "scope_and_credit": "论文第一节首段给出复对角化定义。Li 等人证明冻结存在命题的肯定方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f7440b2e4a95bdf337963dcb299ff00a6641f7ddbb670fd3db8ef8661b021634",
+  "repository": "lean4human/L4H-20261211-153642-2958-BabaiNonDiagonalizableVertexPrimitiveDigraphs",
+  "reviewer_operation": "site-review-VUHXBpIUOT9ogwKcsoKLdM69po6o_4J3_HwKAlcMRzc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结原稿第五行提出至少一个有限无自环图的存在性，并要求该图的全自同构群在顶点上本原以及复邻接矩阵不可对角化。第十三行给出有限非空顶点域、保弧置换、本原性及复矩阵对角化的定义。六个锚定条款覆盖外层存在量词、无自环、顶点传递性、全群不变划分、复邻接矩阵和对角化的否定。论文第一节前两段给出对应定义，第三段把这一项顶点本原存在性问题明确归于 Babai。论文定理一点二给出肯定方向的见证，Li 等人的肯定解答亦由第三段记载。管理引文把提出者定位到 Babai 的问题一点四，并记载 Li 等人引述和解答的期刊位置。",
+  "source_digest": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850",
+  "target_id": "proposition"
+}
