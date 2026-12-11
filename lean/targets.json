@@ -24,6 +24,30 @@
           "value": "该存在性结果表明，邻接矩阵不可对角化的有向图，其全自同构群仍可在顶点集上本原作用。"
         }
       },
+      "review": {
+        "boundary_cases": "空图由正阶约束排除。单顶点时二种平凡划分重合，唯一无自环图的邻接矩阵为零且可对角化。相反方向的两条弧可以同时存在。",
+        "correspondence": {
+          "conclusion": "存在一个同时满足图论条件与复邻接矩阵不可对角化的见证。书面解答的方向是证明这项存在性。",
+          "correspondence": "在任意顶点编号下，论文的首尾顶点方向、全自同构群、平凡划分和复相似对角化分别对应冻结目标中的相关定义。",
+          "definitions": "论文第一节前两段给出有限有向图、复邻接矩阵、对角化和顶点本原性。Lean 用反自反弧关系、全体保弧置换和不变等价关系编码。",
+          "hypotheses": "正阶、有限、无自环及顶点本原都是同一个存在性见证必须满足的条件。顶点本原包含传递性及全自同构群的不变划分限制。",
+          "reviewer": "site-review-VUHXBpIUOT9ogwKcsoKLdM69po6o_4J3_HwKAlcMRzc",
+          "scope": "本题只要求一个有向图见证。Babai 并列提出的高阶弧传递问题、Li 等人的弧传递猜想及论文第四节指定凯莱图族的问题各有独立条件。",
+          "source_statement": "Razafimahatratra 第一节第三段将有限有向图的顶点本原存在性提问归于 Babai。管理引文定位为 Babai 问题一点四的顶点本原部分。"
+        },
+        "dependencies": "目标只导入 Mathlib，并在命题内定义弧自同构和邻接矩阵。论文与解答引文用于核对语义和归属，目标本身没有引用解答声明。",
+        "domains": "顶点以正整数阶的有限指标类型表示，弧是有序顶点对上的命题，邻接矩阵及候选对角矩阵均以复数为条目。",
+        "evidence": {
+          "audit_sha256": "a7de1c04d0ff5d9124bd14870ae5a46ba05fb4e6cac67f206749d13d4443d42b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f7440b2e4a95bdf337963dcb299ff00a6641f7ddbb670fd3db8ef8661b021634"
+        },
+        "nonvacuity": "目标需要一个实际有向图及其各项性质。Razafimahatratra 定理一点二的有限凯莱有向图在适用参数七时具备比本题所需更多的性质。",
+        "preparer": "site-publication-a291ff5526af9d583b683a0598f4ab1e1723df52",
+        "reviewer": "site-review-VUHXBpIUOT9ogwKcsoKLdM69po6o_4J3_HwKAlcMRzc",
+        "source_sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850",
+        "target_digest": "ca5e1f875ce660f73533e39822187c3d6c9b010ae05ffee6e575af6f5d2a469d"
+      },
       "source": {
         "authors": [
           "László Babai"
@@ -34,7 +58,7 @@
         "revision": "a291ff5526af9d583b683a0598f4ab1e1723df52",
         "sha256": "5dd81ad67986dcdf291aee916b91a537b7416ddf6decdc0cd06342c2157e1850"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ca5e1f875ce660f73533e39822187c3d6c9b010ae05ffee6e575af6f5d2a469d"
     }
   }
